@@ -183,7 +183,7 @@ def write_pcm_feed(
         raise ValueError(f"packages.json failed schema validation: {pkg_errs}")
 
     packages_path = out_dir / "packages.json"
-    packages_path.write_text(json.dumps(packages_doc, indent=2) + "\n", encoding="utf-8")
+    packages_path.write_text(json.dumps(packages_doc, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     repo_doc: dict[str, Any] = {
         "$schema": "https://go.kicad.org/pcm/schemas/v1",
@@ -210,7 +210,7 @@ def write_pcm_feed(
         raise ValueError(f"repository.json failed schema validation: {repo_errs}")
 
     repo_path = out_dir / "repository.json"
-    repo_path.write_text(json.dumps(repo_doc, indent=2) + "\n", encoding="utf-8")
+    repo_path.write_text(json.dumps(repo_doc, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     return {
         "repository_json": str(repo_path),
