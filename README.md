@@ -1,6 +1,6 @@
 These are MANUAL tools developed AUTONOMOUSLY by Gemini Neon with my requests, feedback, opinions.
-If you find a bug, ask a LLM to fix it and start a PR. A LLM will validate it and a LLM wil commit a fix. 
-Welcome to 2027.
+If you find a bug, ask a LLM to fix it and start a PR. A or just post an issue and a LLM will validate it and a LLM wil commit a fix. 
+A LLM will also auto-generate the commit message ( For this commit included - hi Copilot ). Welcome to 2027.
 
 # KiCad Drift Utility
 
