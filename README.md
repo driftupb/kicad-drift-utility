@@ -1,3 +1,6 @@
+These are MANUAL tools tested MANUALLY developed autonomously by Gemini Neon with my requests, feedback, opinions.
+If you find a bug, ask a LLM to fix it.
+
 # KiCad Drift Utility
 
 Modular **4-plugin KiCad 9/10 GUI Plugin Suite** built on KiCad's official **IPC API (`kicad-python`)** + **`wxPython`**, packaged for one-click installation through KiCad's **Plugin & Content Manager (PCM)**.
