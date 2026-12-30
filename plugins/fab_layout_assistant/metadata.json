@@ -1,0 +1,47 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "Drift Fab & Layout Assistant",
+  "description": "Stackup/DRC/Netclasses, Smart Decoupling Fanout, Via Stitch Undoer, Silkscreen RefDes/Arrows, and QSPICE/LTspice PDN Impedance Inspector.",
+  "description_full": "Native KiCad 9/10 IPC + wxPython PCB workstation combining stackup & DRC presets with live 2D cross-section, controlled-impedance netclass setup, smart decoupling fanout with plane auto-detection and already-routed skip, Via Stitch Undoer, CP-SAT silkscreen RefDes & leader arrows, and QSPICE/LTspice PDN impedance inspection with vendor SPICE model matching.",
+  "identifier": "com.github.driftupb.kicad-drift-utility.fab-layout-assistant",
+  "type": "plugin",
+  "author": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "maintainer": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/driftupb/kicad-drift-utility",
+    "repository": "https://github.com/driftupb/kicad-drift-utility"
+  },
+  "tags": [
+    "pcb",
+    "stackup",
+    "fanout",
+    "via-stitch",
+    "pdn",
+    "silkscreen",
+    "ipc"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "stable",
+      "kicad_version": "9.0",
+      "runtime": "ipc",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ]
+    }
+  ]
+}

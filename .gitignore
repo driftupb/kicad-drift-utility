@@ -1,0 +1,17 @@
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local offline file:/// PCM feed (machine-specific paths)
+local-pcm/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

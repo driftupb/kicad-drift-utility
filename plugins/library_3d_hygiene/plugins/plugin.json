@@ -1,0 +1,30 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "com.github.driftupb.kicad-drift-utility.library-3d-hygiene",
+  "name": "Drift Library & 3D Hygiene",
+  "description": "Lint symbol libraries, audit/fix 3D STEP links to ${KIPRJMOD}, and clone stock KiCad parts into local libraries.",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.10"
+  },
+  "actions": [
+    {
+      "identifier": "open_library_3d_hygiene",
+      "name": "Drift Library & 3D Hygiene",
+      "description": "Open the Drift Library & 3D Hygiene manager",
+      "show-button": true,
+      "scopes": [
+        "project_manager",
+        "symbol",
+        "footprint"
+      ],
+      "entrypoint": "ipc_entry.py",
+      "icons-light": [
+        "resources/icon.png"
+      ],
+      "icons-dark": [
+        "resources/icon.png"
+      ]
+    }
+  ]
+}

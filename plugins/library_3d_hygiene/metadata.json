@@ -1,0 +1,45 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "Drift Library & 3D Hygiene",
+  "description": "Symbol Library Linter, 3D Link Auditor with one-click ${KIPRJMOD} portability fixer, and KiCad Stock Part Cloner.",
+  "description_full": "Focused 3-tab KiCad 9/10 utility for maintaining clean, portable project libraries: lint `.kicad_sym` files, audit and auto-fix `.pretty` 3D STEP/WRL links to `${KIPRJMOD}`, and clone stock KiCad symbols/footprints/STEP models into local project libraries.",
+  "identifier": "com.github.driftupb.kicad-drift-utility.library-3d-hygiene",
+  "type": "plugin",
+  "author": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "maintainer": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/driftupb/kicad-drift-utility",
+    "repository": "https://github.com/driftupb/kicad-drift-utility"
+  },
+  "tags": [
+    "library",
+    "symbols",
+    "footprints",
+    "step-3d",
+    "ipc"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "stable",
+      "kicad_version": "9.0",
+      "runtime": "ipc",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "Drift STM32CubeMX Pin Bridge",
+  "description": "Auto-discover .ioc/.ioc2 CubeMX projects, compare MCU pinouts against KiCad schematics through series resistors, and pin dismissible mismatch badges.",
+  "description_full": "Optional STM32 hardware-software verification plugin for KiCad 9/10. Automatically locates STM32CubeMX (.ioc/.ioc2) files, traces schematic nets through series resistors, previews pins in a zero-write Sidecar Crop Viewer, and drops color-coded mismatch callouts on the schematic.",
+  "identifier": "com.github.driftupb.kicad-drift-utility.stm32cubemx-bridge",
+  "type": "plugin",
+  "author": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "maintainer": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/driftupb/kicad-drift-utility",
+    "repository": "https://github.com/driftupb/kicad-drift-utility"
+  },
+  "tags": [
+    "stm32",
+    "cubemx",
+    "schematic",
+    "pinout",
+    "ipc"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "stable",
+      "kicad_version": "9.0",
+      "runtime": "ipc",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ]
+    }
+  ]
+}

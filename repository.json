@@ -1,0 +1,22 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "KiCad Drift Utility Plugins",
+  "maintainer": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "packages": {
+    "url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/packages.json",
+    "sha256": "749b0002743d6a7e1294b8f7fe75ec3135e056a47b85a659250cca759cdb4fd3",
+    "update_timestamp": 1798625693,
+    "update_time_utc": "2026-12-30 10:14:53"
+  },
+  "resources": {
+    "url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/resources.zip",
+    "sha256": "6554c86a5f0bea51e0c26a715807bdd536ed8979ba4301b093c0b8bcb943718c",
+    "update_timestamp": 1798625693,
+    "update_time_utc": "2026-12-30 10:14:53"
+  }
+}

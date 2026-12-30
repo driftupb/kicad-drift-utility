@@ -1,0 +1,198 @@
+{
+  "packages": [
+    {
+      "name": "Drift Fab & Layout Assistant",
+      "description": "Stackup/DRC/Netclasses, Smart Decoupling Fanout, Via Stitch Undoer, Silkscreen RefDes/Arrows, and QSPICE/LTspice PDN Impedance Inspector.",
+      "description_full": "Native KiCad 9/10 IPC + wxPython PCB workstation combining stackup & DRC presets with live 2D cross-section, controlled-impedance netclass setup, smart decoupling fanout with plane auto-detection and already-routed skip, Via Stitch Undoer, CP-SAT silkscreen RefDes & leader arrows, and QSPICE/LTspice PDN impedance inspection with vendor SPICE model matching.",
+      "identifier": "com.github.driftupb.kicad-drift-utility.fab-layout-assistant",
+      "type": "plugin",
+      "author": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "maintainer": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "license": "MIT",
+      "resources": {
+        "homepage": "https://github.com/driftupb/kicad-drift-utility",
+        "repository": "https://github.com/driftupb/kicad-drift-utility"
+      },
+      "tags": [
+        "pcb",
+        "stackup",
+        "fanout",
+        "via-stitch",
+        "pdn",
+        "silkscreen",
+        "ipc"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "status": "stable",
+          "kicad_version": "9.0",
+          "runtime": "ipc",
+          "platforms": [
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/fab-layout-assistant-1.0.0.zip",
+          "download_sha256": "7ca9488df2f04f1dc5a8330d8673110415a52e9e001547d33a8b3462af688f45",
+          "download_size": 216668,
+          "install_size": 705491
+        }
+      ]
+    },
+    {
+      "name": "Drift Schematic EE Inspector",
+      "description": "EE/Geometry/Constraint Audit, Subcircuit Telemetry Badges, Power Tree, Signal Tracer, Sheet XRefs, Bulk Property Grid, Symbol Sync, and Revision Diff.",
+      "description_full": "Comprehensive KiCad 9/10 Schematic QA & Engineering Review workstation with a zero-write Sidecar Schematic Crop Viewer and one-click dismissible color-coded in-schematic review badges (guaranteed zero netlist drift).",
+      "identifier": "com.github.driftupb.kicad-drift-utility.schematic-ee-inspector",
+      "type": "plugin",
+      "author": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "maintainer": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "license": "MIT",
+      "resources": {
+        "homepage": "https://github.com/driftupb/kicad-drift-utility",
+        "repository": "https://github.com/driftupb/kicad-drift-utility"
+      },
+      "tags": [
+        "schematic",
+        "audit",
+        "subcircuits",
+        "diff",
+        "ipc"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "status": "stable",
+          "kicad_version": "9.0",
+          "runtime": "ipc",
+          "platforms": [
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/schematic-ee-inspector-1.0.0.zip",
+          "download_sha256": "a880e8809c1a99eebd5a25a0dd93a69b218f2e34a40b292adf4fdfaff46b4653",
+          "download_size": 216115,
+          "install_size": 702943
+        }
+      ]
+    },
+    {
+      "name": "Drift Library & 3D Hygiene",
+      "description": "Symbol Library Linter, 3D Link Auditor with one-click ${KIPRJMOD} portability fixer, and KiCad Stock Part Cloner.",
+      "description_full": "Focused 3-tab KiCad 9/10 utility for maintaining clean, portable project libraries: lint `.kicad_sym` files, audit and auto-fix `.pretty` 3D STEP/WRL links to `${KIPRJMOD}`, and clone stock KiCad symbols/footprints/STEP models into local project libraries.",
+      "identifier": "com.github.driftupb.kicad-drift-utility.library-3d-hygiene",
+      "type": "plugin",
+      "author": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "maintainer": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "license": "MIT",
+      "resources": {
+        "homepage": "https://github.com/driftupb/kicad-drift-utility",
+        "repository": "https://github.com/driftupb/kicad-drift-utility"
+      },
+      "tags": [
+        "library",
+        "symbols",
+        "footprints",
+        "step-3d",
+        "ipc"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "status": "stable",
+          "kicad_version": "9.0",
+          "runtime": "ipc",
+          "platforms": [
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/library-3d-hygiene-1.0.0.zip",
+          "download_sha256": "74fa8960289ac42527a7eb93fa743a2cfa32bbdbaa73bb08285348dd102355a6",
+          "download_size": 210932,
+          "install_size": 679358
+        }
+      ]
+    },
+    {
+      "name": "Drift STM32CubeMX Pin Bridge",
+      "description": "Auto-discover .ioc/.ioc2 CubeMX projects, compare MCU pinouts against KiCad schematics through series resistors, and pin dismissible mismatch badges.",
+      "description_full": "Optional STM32 hardware-software verification plugin for KiCad 9/10. Automatically locates STM32CubeMX (.ioc/.ioc2) files, traces schematic nets through series resistors, previews pins in a zero-write Sidecar Crop Viewer, and drops color-coded mismatch callouts on the schematic.",
+      "identifier": "com.github.driftupb.kicad-drift-utility.stm32cubemx-bridge",
+      "type": "plugin",
+      "author": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "maintainer": {
+        "name": "Alex-C-EE (driftupb)",
+        "contact": {
+          "web": "https://github.com/driftupb/kicad-drift-utility"
+        }
+      },
+      "license": "MIT",
+      "resources": {
+        "homepage": "https://github.com/driftupb/kicad-drift-utility",
+        "repository": "https://github.com/driftupb/kicad-drift-utility"
+      },
+      "tags": [
+        "stm32",
+        "cubemx",
+        "schematic",
+        "pinout",
+        "ipc"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "status": "stable",
+          "kicad_version": "9.0",
+          "runtime": "ipc",
+          "platforms": [
+            "windows",
+            "linux",
+            "macos"
+          ],
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/stm32cubemx-bridge-1.0.0.zip",
+          "download_sha256": "22f362a0af267003d5ce7aa6cc92aee1ac1432575fcc06736347c6d14a227f01",
+          "download_size": 211605,
+          "install_size": 678457
+        }
+      ]
+    }
+  ]
+}

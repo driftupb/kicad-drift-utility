@@ -1,0 +1,45 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "Drift Schematic EE Inspector",
+  "description": "EE/Geometry/Constraint Audit, Subcircuit Telemetry Badges, Power Tree, Signal Tracer, Sheet XRefs, Bulk Property Grid, Symbol Sync, and Revision Diff.",
+  "description_full": "Comprehensive KiCad 9/10 Schematic QA & Engineering Review workstation with a zero-write Sidecar Schematic Crop Viewer and one-click dismissible color-coded in-schematic review badges (guaranteed zero netlist drift).",
+  "identifier": "com.github.driftupb.kicad-drift-utility.schematic-ee-inspector",
+  "type": "plugin",
+  "author": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "maintainer": {
+    "name": "Alex-C-EE (driftupb)",
+    "contact": {
+      "web": "https://github.com/driftupb/kicad-drift-utility"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/driftupb/kicad-drift-utility",
+    "repository": "https://github.com/driftupb/kicad-drift-utility"
+  },
+  "tags": [
+    "schematic",
+    "audit",
+    "subcircuits",
+    "diff",
+    "ipc"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "stable",
+      "kicad_version": "9.0",
+      "runtime": "ipc",
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ]
+    }
+  ]
+}
