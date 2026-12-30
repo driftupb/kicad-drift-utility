@@ -11,6 +11,7 @@ import wx.grid
 from tools.kicad_gui_plugins.common_ui.crop_viewer import SidecarCropViewer
 from tools.kicad_gui_plugins.common_ui.theme import wx_colour
 from tools.kicad_gui_plugins.common_ui.worker import BackgroundTaskRunner
+from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
 from tools.kicad_toolkit_core.sch_badges import (
     SchematicBadgeSpec,
     clear_all_badges,
@@ -42,8 +43,11 @@ class SchematicEEInspectorFrame(wx.Frame):
     """4-tab Schematic Inspector with zero-write Sidecar Crop Viewer and dismissible Badges."""
 
     def __init__(self, parent: wx.Window | None = None, *, sch_path: str | Path | None = None) -> None:
-        super().__init__(parent, title="Schematic EE Inspector — KiCad Toolkit", size=(1220, 780))
-        self.sch_path: str = str(Path(sch_path).resolve()) if sch_path else ""
+        super().__init__(parent, title="Drift Schematic EE Inspector — KiCad Toolkit", size=(1220, 780))
+        if sch_path:
+            self.sch_path = str(Path(sch_path).resolve())
+        else:
+            self.sch_path = detect_open_kicad_project().get("sch_path", "")
         self.runner = BackgroundTaskRunner(on_status=self.set_status)
         self._audit_items: list[dict[str, Any]] = []
         self._subcircuits_data: dict[str, Any] = {}

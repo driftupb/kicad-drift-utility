@@ -121,13 +121,42 @@ def test_schematic_badges_mock_ipc_and_3d_fixer_standalone(tmp_path: Path) -> No
     assert clear_all_badges(tmp_path)["total_active"] == 0
     assert "[TK]" not in sch.read_text(encoding="utf-8")
 
-    board = MockIpcBoard("demo.kicad_pcb", items=[{"id": "fp1", "type": "footprint", "ref": "C1"}])
+    board = MockIpcBoard(
+        "demo.kicad_pcb",
+        items=[
+            {"id": "fp1", "type": "footprint", "ref": "C1", "value": "100nF", "layer": "F.Cu", "x": 10.0, "y": 15.0,
+             "pads": [{"num": "1", "net": "+3V3", "x": 9.2, "y": 15.0, "w": 0.8, "h": 0.9, "is_smd": True},
+                      {"num": "2", "net": "GND", "x": 10.8, "y": 15.0, "w": 0.8, "h": 0.9, "is_smd": True}]},
+            {"id": "via-stitch-1", "type": "via", "net": "GND", "x": 4.0, "y": 4.0, "size_mm": 0.6, "drill_mm": 0.3, "locked": False},
+            {"id": "via-stitch-2", "type": "via", "net": "GND", "x": 36.0, "y": 4.0, "size_mm": 0.6, "drill_mm": 0.3, "locked": False},
+            {"id": "via-routed-1", "type": "via", "net": "GND", "x": 20.0, "y": 15.0, "size_mm": 0.6, "drill_mm": 0.3, "locked": False},
+            {"id": "tr-1", "type": "track", "net": "GND", "layer": "F.Cu", "x1": 18.0, "y1": 15.0, "x2": 20.0, "y2": 15.0, "width_mm": 0.25},
+        ],
+    )
     ipc = PcbIpcClient(board_override=board)
     assert ipc.select_refs(["C1"]) == 1
     assert ipc.render_preview_overlays([OverlayMarker(kind="circle", x1_mm=5, y1_mm=5)])["ok"]
     assert any(g["name"] == OVERLAY_GROUP_NAME for g in board.get_groups())
     assert ipc.clear_overlays()["ok"]
     assert not board.get_groups()
+
+    # Live IPC scan + two-way selection sync + live delete + live fanout + live silkscreen + live netclasses
+    from types import SimpleNamespace
+    from tools.kicad_toolkit_core.pcb_ipc import extract_item_uuid
+    from tools.kicad_toolkit_core.via_stitch import scan_stitching_vias_from_rich
+
+    assert extract_item_uuid(SimpleNamespace(id=SimpleNamespace(value="abc-123"))) == "abc-123"
+    live_rich = ipc.extract_live_rich_board()
+    scan = scan_stitching_vias_from_rich(live_rich, target_nets=["GND"])
+    assert scan["stitching_via_count"] == 2 and scan["routed_via_count"] == 1
+    assert ipc.select_vias_by_uuid(["via-stitch-1", "via-stitch-2"]) == 2
+    assert ipc.get_selected_via_uuids() == {"via-stitch-1", "via-stitch-2"}
+    assert ipc.delete_vias_by_uuid(["via-stitch-1"]) == 1
+    assert "via-stitch-1" not in board.items and "via-stitch-2" in board.items and "via-routed-1" in board.items
+    assert ipc.apply_fanout_live([{"x1": 10.8, "y1": 15.0, "x2": 11.8, "y2": 15.0, "net": "GND"}], [{"x": 11.8, "y": 15.0, "net": "GND"}])["ok"]
+    assert board.zones_refilled == 1
+    assert ipc.apply_silkscreen_live([{"ref": "C1", "x": 10.0, "y": 13.0}], [{"x1": 10.0, "y1": 13.5, "x2": 10.0, "y2": 14.5}])["ok"]
+    assert ipc.apply_netclasses_live([{"name": "50R_SE", "track_width_mm": 0.18, "clearance_mm": 0.15}])["ok"]
 
     step = tmp_path / "3d" / "p.step"
     step.parent.mkdir(parents=True)

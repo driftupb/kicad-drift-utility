@@ -77,9 +77,16 @@ def test_every_pcm_zip_boots_completely_isolated_in_kicad_wxpython(tmp_path: Pat
         "stm32cubemx_bridge": "Stm32CubeMxBridgeFrame",
     }
 
+    pkg_doc = json.loads((REPO_ROOT / "packages.json").read_text(encoding="utf-8"))
+    ver_by_slug = {
+        pkg["versions"][0]["download_url"].rsplit("/", 1)[-1].rsplit("-", 1)[0]: pkg["versions"][0]["version"]
+        for pkg in pkg_doc["packages"]
+    }
+
     for pname in PLUGIN_ORDER:
         slug = pname.replace("_", "-")
-        zpath = REPO_ROOT / "dist" / f"{slug}-1.0.0.zip"
+        ver = ver_by_slug[slug]
+        zpath = REPO_ROOT / "dist" / f"{slug}-{ver}.zip"
         assert zpath.is_file()
 
         install_dir = tmp_path / f"pcm_install_{pname}"

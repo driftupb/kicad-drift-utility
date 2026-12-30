@@ -10,6 +10,7 @@ import wx
 from tools.kicad_gui_plugins.common_ui.theme import wx_colour
 from tools.kicad_gui_plugins.common_ui.worker import BackgroundTaskRunner
 from tools.kicad_toolkit_core.lib_3d_fix import convert_3d_links_to_kiprjmod
+from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
 from tools.kicad_toolkit_core.wrappers import (
     check_3d_links,
     clone_kicad_stock_part,
@@ -23,8 +24,11 @@ class Library3DHygieneFrame(wx.Frame):
     """3-tab utility: Symbol Library Linter, 3D Link Auditor (+ ${KIPRJMOD} Fix), Stock Part Cloner."""
 
     def __init__(self, parent: wx.Window | None = None, *, project_dir: str | Path | None = None) -> None:
-        super().__init__(parent, title="Library & 3D Hygiene — KiCad Toolkit", size=(1020, 680))
-        self.project_dir: str = str(Path(project_dir).resolve()) if project_dir else ""
+        super().__init__(parent, title="Drift Library & 3D Hygiene — KiCad Toolkit", size=(1020, 680))
+        if project_dir:
+            self.project_dir = str(Path(project_dir).resolve())
+        else:
+            self.project_dir = detect_open_kicad_project().get("project_dir", "")
         self.runner = BackgroundTaskRunner(on_status=self.set_status)
         self._build_ui()
 
