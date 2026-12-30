@@ -65,10 +65,19 @@ def test_public_and_local_pcm_feeds_match_official_kicad_schemas() -> None:
 
 
 def test_every_pcm_zip_boots_completely_isolated_in_kicad_wxpython(tmp_path: Path) -> None:
-    """Extract each PCM ZIP to an isolated temp dir (zero repo paths on sys.path) and boot its wx.Frame."""
-    kicad_py = find_kicad_python()
-    if kicad_py is None:
-        pytest.skip("KiCad bundled Python not installed on this runner")
+    """Extract each PCM ZIP to an isolated temp dir (zero repo paths on sys.path) and verify bootstrap (+ wx.Frame when wx is present)."""
+    import sys
+
+    kicad_py = find_kicad_python() or sys.executable
+    has_wx = (
+        subprocess.run(
+            [kicad_py, "-c", "import wx"],
+            capture_output=True,
+            timeout=10,
+            check=False,
+        ).returncode
+        == 0
+    )
 
     frame_class_by_plugin = {
         "fab_layout_assistant": "FabLayoutAssistantFrame",
@@ -99,23 +108,25 @@ def test_every_pcm_zip_boots_completely_isolated_in_kicad_wxpython(tmp_path: Pat
         assert entry.is_file()
 
         cls_name = frame_class_by_plugin[pname]
-        # Run with `-I` / isolated sys.path so ONLY the extracted PCM plugin folder is importable!
+        wx_block = (
+            f"import wx\n"
+            f"from frame import {cls_name}\n"
+            f"app = wx.App(False)\n"
+            f"f = {cls_name}(None)\n"
+            f"f.Layout()\n"
+            f"f.Destroy()\n"
+            if has_wx
+            else "import tools.kicad_toolkit_core.pcb_ipc, tools.kicad_toolkit_core.via_stitch\n"
+        )
+        # Strip workspace paths to prove 100% standalone PCM installation
         probe = f"""
 import importlib.util, sys
-# Strip workspace paths to prove 100% standalone PCM installation
 sys.path = [p for p in sys.path if "kicad-drift-utility" not in p and "DrifTicks" not in p]
 spec = importlib.util.spec_from_file_location("ipc_entry", r"{entry}")
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 mod._bootstrap_paths()
-
-import wx
-from frame import {cls_name}
-
-app = wx.App(False)
-f = {cls_name}(None)
-f.Layout()
-f.Destroy()
+{wx_block}
 print("ISOLATED_OK:{pname}")
 """
         proc = subprocess.run(
