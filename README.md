@@ -1,5 +1,6 @@
-These are MANUAL tools tested MANUALLY developed autonomously by Gemini Neon with my requests, feedback, opinions.
-If you find a bug, ask a LLM to fix it.
+These are MANUAL tools developed AUTONOMOUSLY by Gemini Neon with my requests, feedback, opinions.
+If you find a bug, ask a LLM to fix it and start a PR. A LLM will validate it and a LLM wil commit a fix. 
+Welcome to 2027.
 
 # KiCad Drift Utility
 
