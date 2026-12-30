@@ -10,9 +10,15 @@ from tools.kicad_toolkit_core.pcb_ipc import OverlayMarker, PcbIpcClient
 class UiIpcBridge:
     """Connects wxPython frames to `PcbIpcClient` with live read/write and two-way selection sync."""
 
-    def __init__(self, board_override: Any | None = None, socket_path: str | None = None) -> None:
+    def __init__(
+        self,
+        board_override: Any | None = None,
+        socket_path: str | None = None,
+        *,
+        auto_connect: bool = True,
+    ) -> None:
         self.client = PcbIpcClient(board_override=board_override, socket_path=socket_path)
-        if board_override is None:
+        if board_override is None and auto_connect:
             self.client.connect()
 
     @property

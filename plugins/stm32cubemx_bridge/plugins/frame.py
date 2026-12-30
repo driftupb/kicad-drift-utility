@@ -9,8 +9,8 @@ import wx
 
 from tools.kicad_gui_plugins.common_ui.crop_viewer import SidecarCropViewer
 from tools.kicad_gui_plugins.common_ui.theme import wx_colour
+from tools.kicad_gui_plugins.common_ui.win_host import attach_to_kicad_window, set_always_on_top
 from tools.kicad_gui_plugins.common_ui.worker import BackgroundTaskRunner
-from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
 from tools.kicad_toolkit_core.sch_badges import (
     SchematicBadgeSpec,
     clear_all_badges,
@@ -32,19 +32,52 @@ class Stm32CubeMxBridgeFrame(wx.Frame):
         ioc_path: str | Path | None = None,
     ) -> None:
         super().__init__(parent, title="Drift STM32CubeMX Pin Bridge — KiCad Toolkit", size=(1160, 700))
-        if sch_path:
-            self.sch_path = str(Path(sch_path).resolve())
-        else:
-            self.sch_path = detect_open_kicad_project().get("sch_path", "")
+        self._win_attach = attach_to_kicad_window(
+            self, title_hints=("Schematic Editor", "KiCad"), hide_from_taskbar=True
+        )
+        self.sch_path = str(Path(sch_path).resolve()) if sch_path else ""
         self.ioc_path = str(Path(ioc_path).resolve()) if ioc_path else ""
         self.runner = BackgroundTaskRunner(on_status=self.set_status)
         self._last_compare: dict[str, Any] = {}
         self._pin_rows: list[dict[str, Any]] = []
 
-        self._build_ui()
-        if self.sch_path and not self.ioc_path:
-            self._auto_discover_ioc()
-        self._update_badge_button()
+        self.Freeze()
+        try:
+            self._build_ui()
+        finally:
+            self.Thaw()
+        wx.CallAfter(self._deferred_init)
+
+    def _deferred_init(self) -> None:
+        if not self or self.IsBeingDeleted():
+            return
+
+        def _bg() -> tuple[str, list[str]]:
+            sch = self.sch_path
+            if not sch:
+                from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
+
+                sch = detect_open_kicad_project().get("sch_path", "")
+            iocs = discover_cubemx_files(Path(sch).parent) if (sch and not self.ioc_path and Path(sch).is_file()) else []
+            return sch, iocs
+
+        def _done(res: tuple[str, list[str]]) -> None:
+            if not self or self.IsBeingDeleted():
+                return
+            sch, iocs = res
+            if sch and not self.txt_sch.GetValue().strip():
+                self.sch_path = sch
+                self.txt_sch.SetValue(sch)
+            if iocs and not self.cmb_ioc.GetValue().strip():
+                self.cmb_ioc.Clear()
+                for f in iocs:
+                    self.cmb_ioc.Append(f)
+                self.cmb_ioc.SetValue(iocs[0])
+                self.ioc_path = iocs[0]
+                self.set_status(f"Auto-discovered {len(iocs)} CubeMX file(s).")
+            self._update_badge_button()
+
+        self.runner.run(_bg, on_success=_done, status_text="Detecting active KiCad schematic & CubeMX files...")
 
     def _project_dir(self) -> Path | None:
         p = self.txt_sch.GetValue().strip()
@@ -77,11 +110,17 @@ class Stm32CubeMxBridgeFrame(wx.Frame):
         btn_pin.Bind(wx.EVT_BUTTON, self._on_pin_mismatches)
         self.btn_clear = wx.Button(hdr, label="Clear All (0)")
         self.btn_clear.Bind(wx.EVT_BUTTON, self._on_clear_badges)
+        self.chk_pin_top = wx.CheckBox(hdr, label="Pin Top")
+        self.chk_pin_top.SetForegroundColour(wx_colour("header_fg"))
+        self.chk_pin_top.SetValue(not self._win_attach.get("attached", False))
+        if self.chk_pin_top.GetValue():
+            set_always_on_top(self, True)
+        self.chk_pin_top.Bind(wx.EVT_CHECKBOX, lambda _e: set_always_on_top(self, self.chk_pin_top.GetValue()))
 
         for w, prop in [
             (lbl_s, 0), (self.txt_sch, 1), (btn_bs, 0),
             (lbl_i, 0), (self.cmb_ioc, 1), (btn_bi, 0),
-            (btn_cmp, 0), (btn_pin, 0), (self.btn_clear, 0),
+            (btn_cmp, 0), (btn_pin, 0), (self.btn_clear, 0), (self.chk_pin_top, 0),
         ]:
             hs.Add(w, prop, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 4)
         hdr.SetSizer(hs)

@@ -8,9 +8,9 @@ from typing import Any
 import wx
 
 from tools.kicad_gui_plugins.common_ui.theme import wx_colour
+from tools.kicad_gui_plugins.common_ui.win_host import attach_to_kicad_window, set_always_on_top
 from tools.kicad_gui_plugins.common_ui.worker import BackgroundTaskRunner
 from tools.kicad_toolkit_core.lib_3d_fix import convert_3d_links_to_kiprjmod
-from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
 from tools.kicad_toolkit_core.wrappers import (
     check_3d_links,
     clone_kicad_stock_part,
@@ -25,12 +25,39 @@ class Library3DHygieneFrame(wx.Frame):
 
     def __init__(self, parent: wx.Window | None = None, *, project_dir: str | Path | None = None) -> None:
         super().__init__(parent, title="Drift Library & 3D Hygiene — KiCad Toolkit", size=(1020, 680))
-        if project_dir:
-            self.project_dir = str(Path(project_dir).resolve())
-        else:
-            self.project_dir = detect_open_kicad_project().get("project_dir", "")
+        self._win_attach = attach_to_kicad_window(
+            self, title_hints=("Symbol Editor", "Footprint Editor", "KiCad"), hide_from_taskbar=True
+        )
+        if not self._win_attach.get("attached", False):
+            set_always_on_top(self, True)
+        self.project_dir = str(Path(project_dir).resolve()) if project_dir else ""
         self.runner = BackgroundTaskRunner(on_status=self.set_status)
-        self._build_ui()
+        self.Freeze()
+        try:
+            self._build_ui()
+        finally:
+            self.Thaw()
+        wx.CallAfter(self._deferred_init)
+
+    def _deferred_init(self) -> None:
+        if not self or self.IsBeingDeleted() or self.project_dir:
+            return
+
+        def _bg() -> str:
+            from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
+
+            return detect_open_kicad_project().get("project_dir", "")
+
+        def _done(pdir: str) -> None:
+            if not self or self.IsBeingDeleted() or not pdir:
+                return
+            self.project_dir = pdir
+            if not self.txt_kiprjmod.GetValue().strip():
+                self.txt_kiprjmod.SetValue(pdir)
+            if not self.txt_target_lib.GetValue().strip():
+                self.txt_target_lib.SetValue(pdir)
+
+        self.runner.run(_bg, on_success=_done, status_text="Detecting active KiCad project...")
 
     def _build_ui(self) -> None:
         root = wx.Panel(self)

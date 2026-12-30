@@ -19,8 +19,6 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-
 from tools.kicad_pcb_author_mcp.pcbnew_ops import extract_rich_board, get_author_scratch_dir
 from tools.kicad_pcb_mcp.impedance import _extract_layer_geometry, microstrip_z0
 from tools.kicad_pcb_mcp.sexp_parser import parse_pcb_header
@@ -268,6 +266,8 @@ def match_vendor_model(
 # ---------------------------------------------------------------------------
 def load_ltspice_raw(raw_path: str | Path) -> dict[str, Any]:
     """Parse an LTspice `.raw` AC/transient output file into `{x_name, var_names, data, is_complex}`."""
+    import numpy as np
+
     path = Path(raw_path).expanduser().resolve()
     blob = path.read_bytes()
 
@@ -389,7 +389,9 @@ def _compute_analytical_pdn_curve(
     f_start_hz: float,
     f_stop_hz: float,
     n_pts: int = 240,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[Any, Any]:
+    import numpy as np
+
     freqs = np.geomspace(max(f_start_hz, 1.0), max(f_stop_hz, f_start_hz * 10.0), n_pts)
     w = 2.0 * np.pi * freqs
     y_tot = 1.0 / (source_resistance_ohm + 1j * w * source_inductance_nh * 1e-9)
@@ -434,10 +436,12 @@ def _extract_schematic_mpns(pcb_path: Path) -> dict[str, str]:
 
 
 def _summarize_z_curve(
-    freqs: np.ndarray,
-    z_mag: np.ndarray,
+    freqs: Any,
+    z_mag: Any,
     target_impedance_ohm: float,
 ) -> dict[str, Any]:
+    import numpy as np
+
     if len(freqs) == 0 or len(z_mag) == 0:
         return {
             "max_z_pdn_ohm": None,
@@ -706,6 +710,7 @@ def sim_pdn_from_placement(
 
     if chosen_engine == "qspice":
         try:
+            import numpy as np
             from tools.qspice_mcp.analysis import plot_waveforms
             from tools.qspice_mcp.qraw import load_qraw
 
@@ -763,6 +768,8 @@ def sim_pdn_from_placement(
 
     elif chosen_engine == "ltspice":
         try:
+            import numpy as np
+
             lt_exe = sims["ltspice"]["cli_path"]
             raw_path = cir_path.with_suffix(".raw")
             proc = subprocess.run(

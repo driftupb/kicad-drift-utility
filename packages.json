@@ -34,7 +34,7 @@
       ],
       "versions": [
         {
-          "version": "1.1.0",
+          "version": "1.2.0",
           "status": "stable",
           "kicad_version": "9.0",
           "runtime": "ipc",
@@ -43,10 +43,10 @@
             "linux",
             "macos"
           ],
-          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/fab-layout-assistant-1.1.0.zip",
-          "download_sha256": "40c6322b7718bf6635137acf4914c144424f4f4eb1ea73e6eb626ab8da89de95",
-          "download_size": 226021,
-          "install_size": 751952
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/fab-layout-assistant-1.2.0.zip",
+          "download_sha256": "2a1803e3cc46e7724035d6eca36e40403cebffaa555c9a65cbaa7ed19f883308",
+          "download_size": 229202,
+          "install_size": 763416
         }
       ]
     },
@@ -82,7 +82,7 @@
       ],
       "versions": [
         {
-          "version": "1.1.0",
+          "version": "1.2.0",
           "status": "stable",
           "kicad_version": "9.0",
           "runtime": "ipc",
@@ -91,10 +91,10 @@
             "linux",
             "macos"
           ],
-          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/schematic-ee-inspector-1.1.0.zip",
-          "download_sha256": "8a76d1e269ceb659781eb0696070f26fb8c14089924dc736ff8110eee056b9a3",
-          "download_size": 222877,
-          "install_size": 735219
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/schematic-ee-inspector-1.2.0.zip",
+          "download_sha256": "2fd12878dd02c7f53ed01fce1d116f0240421d163457dbde3e9a10f46a8bef89",
+          "download_size": 225374,
+          "install_size": 742171
         }
       ]
     },
@@ -130,7 +130,7 @@
       ],
       "versions": [
         {
-          "version": "1.1.0",
+          "version": "1.2.0",
           "status": "stable",
           "kicad_version": "9.0",
           "runtime": "ipc",
@@ -139,10 +139,10 @@
             "linux",
             "macos"
           ],
-          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/library-3d-hygiene-1.1.0.zip",
-          "download_sha256": "fb3f9e94fce1f75c253314c7292ab03a4fb9e89bc064ff393339a4b2e0d933ad",
-          "download_size": 217718,
-          "install_size": 711656
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/library-3d-hygiene-1.2.0.zip",
+          "download_sha256": "b82dc4931b610270ecf52a7ed51422b6f3377b6d9f67e8a0a42633c803742898",
+          "download_size": 220161,
+          "install_size": 718295
         }
       ]
     },
@@ -178,7 +178,7 @@
       ],
       "versions": [
         {
-          "version": "1.1.0",
+          "version": "1.2.0",
           "status": "stable",
           "kicad_version": "9.0",
           "runtime": "ipc",
@@ -187,10 +187,10 @@
             "linux",
             "macos"
           ],
-          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/stm32cubemx-bridge-1.1.0.zip",
-          "download_sha256": "eb1021160e0bf3b4d9b3487355e3c30428bd274a242b1125074117518ed05c9d",
-          "download_size": 218374,
-          "install_size": 710738
+          "download_url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/dist/stm32cubemx-bridge-1.2.0.zip",
+          "download_sha256": "1ffd59f36969f41397cd8d1beb8ea53084f622909067f6fddd5348b5741ea592",
+          "download_size": 220983,
+          "install_size": 718097
         }
       ]
     }

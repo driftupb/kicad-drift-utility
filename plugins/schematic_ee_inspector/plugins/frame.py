@@ -10,8 +10,8 @@ import wx.grid
 
 from tools.kicad_gui_plugins.common_ui.crop_viewer import SidecarCropViewer
 from tools.kicad_gui_plugins.common_ui.theme import wx_colour
+from tools.kicad_gui_plugins.common_ui.win_host import attach_to_kicad_window, set_always_on_top
 from tools.kicad_gui_plugins.common_ui.worker import BackgroundTaskRunner
-from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
 from tools.kicad_toolkit_core.sch_badges import (
     SchematicBadgeSpec,
     clear_all_badges,
@@ -44,10 +44,10 @@ class SchematicEEInspectorFrame(wx.Frame):
 
     def __init__(self, parent: wx.Window | None = None, *, sch_path: str | Path | None = None) -> None:
         super().__init__(parent, title="Drift Schematic EE Inspector — KiCad Toolkit", size=(1220, 780))
-        if sch_path:
-            self.sch_path = str(Path(sch_path).resolve())
-        else:
-            self.sch_path = detect_open_kicad_project().get("sch_path", "")
+        self._win_attach = attach_to_kicad_window(
+            self, title_hints=("Schematic Editor", "KiCad"), hide_from_taskbar=True
+        )
+        self.sch_path = str(Path(sch_path).resolve()) if sch_path else ""
         self.runner = BackgroundTaskRunner(on_status=self.set_status)
         self._audit_items: list[dict[str, Any]] = []
         self._subcircuits_data: dict[str, Any] = {}
@@ -56,8 +56,34 @@ class SchematicEEInspectorFrame(wx.Frame):
         self._dirty_prop_cells: dict[tuple[int, int], Any] = {}
         self._last_diff: dict[str, Any] = {}
 
-        self._build_ui()
-        self._update_badge_count()
+        self.Freeze()
+        try:
+            self._build_ui()
+        finally:
+            self.Thaw()
+        wx.CallAfter(self._deferred_init)
+
+    def _deferred_init(self) -> None:
+        if not self or self.IsBeingDeleted():
+            return
+        if self.sch_path:
+            self._update_badge_count()
+            return
+
+        def _bg() -> str:
+            from tools.kicad_toolkit_core.pcb_ipc import detect_open_kicad_project
+
+            return detect_open_kicad_project().get("sch_path", "")
+
+        def _done(path: str) -> None:
+            if not self or self.IsBeingDeleted():
+                return
+            if path and not self.txt_sch.GetValue().strip():
+                self.sch_path = path
+                self.txt_sch.SetValue(path)
+            self._update_badge_count()
+
+        self.runner.run(_bg, on_success=_done, status_text="Detecting active KiCad schematic...")
 
     def _project_dir(self) -> Path | None:
         p = self.txt_sch.GetValue().strip()
@@ -91,6 +117,12 @@ class SchematicEEInspectorFrame(wx.Frame):
         btn_pin_tab.Bind(wx.EVT_BUTTON, self._on_pin_active_tab)
         self.btn_clear_all = wx.Button(hdr, label="Clear All (0)")
         self.btn_clear_all.Bind(wx.EVT_BUTTON, self._on_clear_all_badges)
+        self.chk_pin_top = wx.CheckBox(hdr, label="Pin Top")
+        self.chk_pin_top.SetForegroundColour(wx_colour("header_fg"))
+        self.chk_pin_top.SetValue(not self._win_attach.get("attached", False))
+        if self.chk_pin_top.GetValue():
+            set_always_on_top(self, True)
+        self.chk_pin_top.Bind(wx.EVT_CHECKBOX, lambda _e: set_always_on_top(self, self.chk_pin_top.GetValue()))
 
         hs.Add(lbl, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 6)
         hs.Add(self.txt_sch, 1, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 4)
@@ -98,6 +130,7 @@ class SchematicEEInspectorFrame(wx.Frame):
         hs.Add(btn_refresh, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 4)
         hs.Add(btn_pin_tab, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 4)
         hs.Add(self.btn_clear_all, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 4)
+        hs.Add(self.chk_pin_top, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 4)
         hdr.SetSizer(hs)
         vbox.Add(hdr, 0, wx.EXPAND)
 

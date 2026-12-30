@@ -9,14 +9,14 @@
   },
   "packages": {
     "url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/packages.json",
-    "sha256": "aba36126a748f25871d84e76f51081e1c3dbd0ed602e6f6391d627f416f51270",
-    "update_timestamp": 1798628204,
-    "update_time_utc": "2026-12-30 10:56:44"
+    "sha256": "a943f78776a07f91d11596e6964058371bbc6e0e488ef02184827b1b694d2cfa",
+    "update_timestamp": 1798629459,
+    "update_time_utc": "2026-12-30 11:17:39"
   },
   "resources": {
     "url": "https://raw.githubusercontent.com/driftupb/kicad-drift-utility/main/resources.zip",
     "sha256": "6554c86a5f0bea51e0c26a715807bdd536ed8979ba4301b093c0b8bcb943718c",
-    "update_timestamp": 1798628204,
-    "update_time_utc": "2026-12-30 10:56:44"
+    "update_timestamp": 1798629459,
+    "update_time_utc": "2026-12-30 11:17:39"
   }
 }
